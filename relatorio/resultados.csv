@@ -1,0 +1,6 @@
+cliente,q_critico,q_otimo,fronteira,c2_no_ponto,q_busca,custo_otimo,custo_atual,economia,pedidos_ano
+Açaí da Raimunda (freezer 600 kg),558.57,558.57,nao,0.010742,559,143751.42,147090.0,3338.58,13.96
+Açaí da Raimunda (freezer antigo 400 kg),558.57,400.0,sim,0.010742,400,143940.0,147090.0,3150.0,19.5
+Ponto de açaí pequeno (bairro),219.09,219.09,nao,0.029668,219,50824.08,52682.5,1858.42,11.87
+Lanchonete - polpa de cupuaçu,195.96,150.0,sim,0.025516,150,27415.0,28445.0,1030.0,8.0
+Sorveteria - base de açaí,817.66,817.66,nao,0.008561,818,270923.64,274050.0,3126.36,19.08

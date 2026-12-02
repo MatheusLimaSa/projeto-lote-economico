@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+dados/banco.db
+logs/*.log
+.pytest_cache/

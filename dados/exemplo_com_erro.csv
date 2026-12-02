@@ -1,0 +1,4 @@
+cliente,demanda,custo_pedido,custo_estoque,preco,capacidade,lote_atual
+Linha boa,5000,100,5,20,,
+Demanda negativa,-10,100,5,20,,
+Texto no lugar de numero,5000,abc,5,20,,

@@ -1,0 +1,111 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3eef6;
+    color: #222;
+}
+
+header {
+    background: #4a1a5c; /* roxo acai */
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+header h1 { margin: 0; }
+header p { margin: 6px 0 0; }
+
+main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.escondido { display: none; }
+
+form label {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+form input {
+    display: block;
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+}
+
+button, .botao {
+    background: #4a1a5c;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-block;
+}
+button:hover, .botao:hover { background: #6b2a85; }
+
+.botoes { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+
+.erro { color: #c0392b; font-weight: bold; }
+
+.destaques {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.destaque {
+    background: #f7f0fa;
+    border-left: 4px solid #4a1a5c;
+    padding: 12px;
+}
+.destaque span { display: block; font-size: 13px; color: #555; }
+.destaque strong { font-size: 22px; }
+
+.comparacao {
+    background: #e8f6ec;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+.tabela, .formulas {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+.tabela th, .tabela td, .formulas td {
+    border: 1px solid #ddd;
+    padding: 6px;
+    text-align: left;
+}
+.tabela th { background: #eee; }
+.formulas td:first-child { font-weight: bold; width: 200px; }
+
+.link { color: #4a1a5c; cursor: pointer; text-decoration: underline; }
+
+footer {
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    padding: 20px;
+}
+
+@media (max-width: 600px) {
+    .tabela { font-size: 12px; }
+    .formulas td:first-child { width: auto; }
+}

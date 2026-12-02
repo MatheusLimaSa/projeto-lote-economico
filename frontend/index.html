@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lote Certo - Lote Econômico de Compra</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="chart.umd.min.js"></script> <!-- Chart.js 4.4.1 (MIT) salvo localmente -->
+</head>
+<body>
+    <header>
+        <h1>Lote Certo</h1>
+        <p>Quanto comprar por pedido para gastar menos com frete e estoque?</p>
+    </header>
+
+    <main>
+        <!-- FORMULARIO -->
+        <section class="card">
+            <h2>1. Dados do seu negócio</h2>
+            <form id="formulario">
+                <label>Nome do cliente / negócio
+                    <input type="text" id="cliente" value="Açaí da Raimunda">
+                </label>
+                <label>Demanda anual D (kg/ano)
+                    <input type="number" step="any" id="demanda" value="7800" required>
+                </label>
+                <label>Custo por pedido S (R$/pedido) — frete, taxa de entrega
+                    <input type="number" step="any" id="custo_pedido" value="120" required>
+                </label>
+                <label>Custo de estoque H (R$ por kg por ano) — energia do freezer, perdas
+                    <input type="number" step="any" id="custo_estoque" value="6" required>
+                </label>
+                <label>Preço do kg c (R$/kg)
+                    <input type="number" step="any" id="preco" value="18" required>
+                </label>
+                <label>Capacidade do freezer Qmax (kg) — opcional
+                    <input type="number" step="any" id="capacidade" value="600">
+                </label>
+                <label>Quanto você compra hoje por pedido (kg) — opcional
+                    <input type="number" step="any" id="lote_atual" value="150">
+                </label>
+                <button type="submit">Calcular melhor lote</button>
+            </form>
+            <p id="erro" class="erro"></p>
+        </section>
+
+        <!-- RESULTADO -->
+        <section class="card escondido" id="secao-resultado">
+            <h2>2. Recomendação</h2>
+            <div class="destaques">
+                <div class="destaque">
+                    <span>Comprar por pedido</span>
+                    <strong id="r-q">-</strong>
+                </div>
+                <div class="destaque">
+                    <span>Pedidos por ano</span>
+                    <strong id="r-pedidos">-</strong>
+                </div>
+                <div class="destaque">
+                    <span>Fazer pedido a cada</span>
+                    <strong id="r-dias">-</strong>
+                </div>
+                <div class="destaque">
+                    <span>Custo total anual C(Q*)</span>
+                    <strong id="r-custo">-</strong>
+                </div>
+            </div>
+            <p id="r-comparacao" class="comparacao"></p>
+            <canvas id="grafico" height="110"></canvas>
+        </section>
+
+        <!-- COMO A SOLUCAO FOI ESCOLHIDA -->
+        <section class="card escondido" id="secao-justificativa">
+            <h2>3. Como a solução foi escolhida</h2>
+            <table class="formulas">
+                <tr><td>Função objetivo</td><td><code id="f-funcao"></code></td></tr>
+                <tr><td>1ª derivada C'(Q)</td><td><code id="f-d1"></code></td></tr>
+                <tr><td>2ª derivada C''(Q)</td><td><code id="f-d2"></code></td></tr>
+                <tr><td>Ponto crítico Q*</td><td><code id="f-qc"></code></td></tr>
+                <tr><td>C''(Q*)</td><td><code id="f-d2q"></code></td></tr>
+                <tr><td>Classificação</td><td id="f-class"></td></tr>
+                <tr><td>Teste da 1ª derivada</td><td id="f-teste1"></td></tr>
+                <tr><td>Conferência numérica</td><td id="f-busca"></td></tr>
+            </table>
+            <h3>Passo a passo</h3>
+            <ol id="passos"></ol>
+
+            <h3>Sensibilidade (e se os dados mudarem?)</h3>
+            <table class="tabela" id="tabela-sens">
+                <thead><tr><th>Parâmetro</th><th>Variação</th><th>Novo Q* (kg)</th><th>Custo total (R$)</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <!-- HISTORICO -->
+        <section class="card">
+            <h2>4. Histórico de cálculos</h2>
+            <div class="botoes">
+                <button id="btn-atualizar" type="button">Atualizar</button>
+                <a href="/api/exportar" class="botao">Exportar CSV</a>
+                <label class="botao">Importar CSV
+                    <input type="file" id="arquivo-csv" accept=".csv" hidden>
+                </label>
+            </div>
+            <p id="msg-importacao"></p>
+            <table class="tabela" id="tabela-historico">
+                <thead>
+                    <tr><th>#</th><th>Data</th><th>Cliente</th><th>D</th><th>S</th><th>H</th><th>Q* (kg)</th><th>Custo (R$)</th><th></th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>Projeto 2º Bimestre — Resolução Diferencial de Problemas — CESUPA</footer>
+    <script src="script.js"></script>
+</body>
+</html>
